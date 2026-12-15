@@ -36,4 +36,4 @@ function divide(a , b){
 console.log(operate(5,4,"+"));
 console.log(operate(5,4,"-"));
 console.log(operate(5,4,"*"));
-console.log(operate(5,0,"/"));
+console.log(operate(5,10,"/"));
