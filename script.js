@@ -18,10 +18,11 @@ calculatorButtons.forEach((btn)=>{
 
 const resetBtn = document.querySelector("#reset-btn");
 resetBtn.addEventListener('click',(e)=>{
+    currentOperationPart=1;
 
     operation.leftOperand="";
     operation.operator="";
-    operation.operator="";
+    operation.rightOperand="";
     leftOperandText.textContent = "";
     operatorText.textContent = "";
     rightOperandText.textContent = "";
