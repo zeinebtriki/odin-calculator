@@ -95,12 +95,12 @@ button{
     display: flex;
 }
 
-.special{
+.special-btn{
     background-color: rgb(152, 138, 102);
     border-color: rgb(139, 116, 58) ;
 }
 
-.operator{
+.operator-btn{
     background-color: rgb(23, 75, 94);
 
 }
