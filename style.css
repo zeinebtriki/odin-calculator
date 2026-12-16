@@ -35,19 +35,36 @@ button{
     background-color:rgb(7, 93, 111);
     outline-style: none !important;
     font-size : 25px;
-    margin : 10px;
+    margin : 5px;
 }
 
 .display{
     margin : 8px;
-    height : 300px;
+    height : 320px;
     border: 10px solid rgb(7, 93, 111) ;
     background-color: rgb(216, 237, 236);
     border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.text{
+    flex-grow: 1;
+    font-size: 45px;
+    margin : 5px;
+    color :rgb(12, 52, 67);
+    font-weight: bolder;
+}
+
+.result{
+    align-self: flex-end;
+    opacity: 0.7;
 }
 
 .buttons{
     display: flex;
+    margin : 5px;
 }
 
 .left{
