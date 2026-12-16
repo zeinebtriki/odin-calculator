@@ -1,6 +1,6 @@
 const numbers = ["0","1","2","3","4","5","6","7","8","9"];
 const operators = ["+","-","*","/"];
-
+let result ="";
 let operation = {
     leftOperand : "",
     operator : "",
@@ -19,7 +19,7 @@ calculatorButtons.forEach((btn)=>{
 const resetBtn = document.querySelector("#reset-btn");
 resetBtn.addEventListener('click',(e)=>{
     currentOperationPart=1;
-
+    result ="";
     operation.leftOperand="";
     operation.operator="";
     operation.rightOperand="";
@@ -38,14 +38,21 @@ const resultText = document.querySelector(".result");
 
 
 function updateOperation(e){
+
+    if(result==="ERROR"){
+        result="";
+        updateDisplay(result);
+    }
+        
+
     const btn = e.target;
     const content = btn.textContent;
-    updateDisplay("");
+    updateDisplay(result);
     if(currentOperationPart===1){
         //waiting for left operand
         if(numbers.includes(content)){
             operation.leftOperand += content;
-            updateDisplay("");
+            updateDisplay(result);
         } 
         else if(operators.includes(content) && operation.leftOperand!=""){
             currentOperationPart = 2;
@@ -55,9 +62,9 @@ function updateOperation(e){
         //waiting for oprator
         if(operators.includes(content)){
             operation.operator = content;
-            updateDisplay("");
+            updateDisplay(result);
         }
-        else if(numbers.includes(content)){
+        else if(numbers.includes(content) && operation.operator!=""){
             currentOperationPart = 3;
         }
     }
@@ -65,25 +72,41 @@ function updateOperation(e){
         //waiting for right operand
         if(numbers.includes(content)){
             operation.rightOperand += content;
-            updateDisplay("");
+            updateDisplay(result);
         }
-        else if(content==="="){
+        else if(content==="=" || operators.includes(content)){
             currentOperationPart = 4;
         }
 
     }
     if(currentOperationPart===4){
         //waiting for =
-        if(content==="="){
-            const result = (operate(operation.leftOperand
-                                  ,operation.rightOperand
-                                  ,operation.operator)).toString();
-            updateDisplay(result);
-            operation.leftOperand = result;
-            operation.operator = "";
-            operation.rightOperand = "";
+        
+        result = (operate(operation.leftOperand
+                                ,operation.rightOperand
+                                ,operation.operator)).toString();
+        updateDisplay(result);
+
+        if(result==="ERROR"){
+            operation.leftOperand = "";
             currentOperationPart = 1;
         }
+        else{
+            operation.leftOperand = result;
+            currentOperationPart = 2;
+        }
+        
+        operation.rightOperand = "";
+        
+        if(operators.includes(content)) {
+            operation.operator = content;
+            updateDisplay(result);
+        }
+        else
+            operation.operator = "";
+
+
+            
 
     }
 }
