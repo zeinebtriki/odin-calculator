@@ -102,8 +102,6 @@ function updateOperation(e){
 
         updateDisplay(result);
 
-            
-
     }
 }
 
@@ -119,16 +117,19 @@ function updateDisplay(res){
 function operate(left , right , op){
     const l = Number(left);
     const r = Number(right);
+    let res;
     switch(op){
         case "+" :
-            return add(l,r);break;
+            res = add(l,r);break;
         case "-" :
-            return subtract(l,r);break;
+            res = subtract(l,r);break;
         case "*" :
-            return multiply(l,r);break;
+            res = multiply(l,r);break;
         case "/" :
-            return divide(l,r);break;
+            res = divide(l,r);break;
     }
+    const sign = (res >= 0) ? 1 : -1;
+    return (Math.round(sign*res*1000000)*sign/1000000);
 }
 
 function add(a , b){
