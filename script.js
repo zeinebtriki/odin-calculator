@@ -13,7 +13,7 @@ let currentOperationPart = 1; //specifies which part of the operation
 
 const calculatorButtons = document.querySelectorAll(".calculator-btn");
 calculatorButtons.forEach((btn)=>{
-    btn.addEventListener('click',updateOperation);
+    btn.addEventListener('click', (e) => updateOperation(e.target.textContent));
 })
 
 const resetBtn = document.querySelector("#reset-btn");
@@ -52,6 +52,9 @@ undoBtn.addEventListener('click',(e)=>{
     updateDisplay(result);
 });
 
+const body = document.querySelector("body");
+body.addEventListener('keydown', (e)=> updateOperation(e.key));
+
 const leftOperandText = document.querySelector(".left-operand");
 const rightOperandText = document.querySelector(".right-operand");
 const operatorText = document.querySelector(".operator");
@@ -59,15 +62,13 @@ const operatorText = document.querySelector(".operator");
 const resultText = document.querySelector(".result");
 
 
-function updateOperation(e){
 
-    if(result==="ERROR"){
+function updateOperation(content){
+
+    if(result==="U serious?"){
         result="";
         updateDisplay(result);
     }
-        
-    const btn = e.target;
-    const content = btn.textContent;
     updateDisplay(result);
 
     if(currentOperationPart===1){
@@ -122,7 +123,7 @@ function updateOperation(e){
                                 ,operation.rightOperand
                                 ,operation.operator)).toString();
         
-        if(operators.includes(content) && result!="ERROR"){
+        if(operators.includes(content) && result!="U serious?"){
             operation.leftOperand = result;
             operation.operator = content;
             operation.rightOperand = "";
@@ -165,6 +166,7 @@ function operate(left , right , op){
             res = divide(l,r);break;
     }
     const sign = (res >= 0) ? 1 : -1;
+    if(res==="U serious?") return res;
     return (Math.round(sign*res*1000000)*sign/1000000);
 }
 
@@ -182,7 +184,7 @@ function multiply(a , b){
 
 
 function divide(a , b){
-    if(b==0) return "ERROR";
+    if(b==0) return "U serious?";
     return a/b;
 }
 
