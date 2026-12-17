@@ -85,26 +85,22 @@ function updateOperation(e){
         result = (operate(operation.leftOperand
                                 ,operation.rightOperand
                                 ,operation.operator)).toString();
-        updateDisplay(result);
-
-        if(result==="ERROR"){
-            operation.leftOperand = "";
-            currentOperationPart = 1;
-        }
-        else{
+        
+        if(operators.includes(content) && result!="ERROR"){
             operation.leftOperand = result;
+            operation.operator = content;
+            operation.rightOperand = "";
             currentOperationPart = 2;
         }
-        
-        operation.rightOperand = "";
-        
-        if(operators.includes(content)) {
-            operation.operator = content;
-            updateDisplay(result);
-        }
-        else
+        else if(numbers.includes(content)){
+            operation.leftOperand = content;
             operation.operator = "";
+            operation.rightOperand = "";
+            result="";
+            currentOperationPart = 1;
+        }
 
+        updateDisplay(result);
 
             
 
