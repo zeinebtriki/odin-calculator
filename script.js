@@ -30,6 +30,28 @@ resetBtn.addEventListener('click',(e)=>{
 
 });
 
+const undoBtn = document.querySelector("#undo-btn");
+undoBtn.addEventListener('click',(e)=>{
+    switch(currentOperationPart)
+    {
+        case 1 : {
+            operation.leftOperand = operation.leftOperand.slice(0,-1);
+        } 
+        break;
+        case 2 : {
+            operation.operator = "";
+            currentOperationPart = 1;
+        } 
+        break;
+        case 3 : {
+            operation.rightOperand = operation.rightOperand.slice(0,-1);
+            if(operation.rightOperand==="")
+                currentOperationPart = 2;
+        } break;
+    }
+    updateDisplay(result);
+});
+
 const leftOperandText = document.querySelector(".left-operand");
 const rightOperandText = document.querySelector(".right-operand");
 const operatorText = document.querySelector(".operator");
