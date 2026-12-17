@@ -105,7 +105,7 @@ button{
     border-color: rgb(139, 116, 58) ;
 }
 
-.operator-btn{
+.operator-btn , .other-btn{
     background-color: rgb(23, 75, 94);
 
 }

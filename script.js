@@ -44,10 +44,10 @@ function updateOperation(e){
         updateDisplay(result);
     }
         
-
     const btn = e.target;
     const content = btn.textContent;
     updateDisplay(result);
+
     if(currentOperationPart===1){
         //waiting for left operand
         if(numbers.includes(content)){
@@ -56,6 +56,14 @@ function updateOperation(e){
         } 
         else if(operators.includes(content) && operation.leftOperand!=""){
             currentOperationPart = 2;
+        }
+        else if(content==="." && operation.leftOperand!=""){
+            if(!operation.leftOperand.includes(".")){
+                operation.leftOperand += content;
+                updateDisplay(result);
+            }
+                
+
         }
     }
     if(currentOperationPart===2){
@@ -76,6 +84,12 @@ function updateOperation(e){
         }
         else if(content==="=" || operators.includes(content)){
             currentOperationPart = 4;
+        }
+        else if(content==="." && operation.rightOperand!=""){
+            if(!operation.rightOperand.includes(".")){
+                operation.rightOperand += content;
+                updateDisplay(result);
+            }
         }
 
     }
